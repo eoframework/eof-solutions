@@ -1,0 +1,12 @@
+eof_spec_version: "2.0"
+solution_name: "Intelligent Document Processing"
+solution_slug: "intelligent-document-processing-2.0"
+solution_abbr: "idpg"
+provider: "aws"
+category: "ai"
+engagement_types: ["implementation"]
+short_description: "Automated extraction, classification, and routing of business documents using AWS AI services."
+tags: ["document-processing", "ocr", "ai"]
+version: "2.0"
+status: "draft"
+last_updated: "2026-11-29"

@@ -1,0 +1,42 @@
+# Intelligent Document Processing
+
+**Provider:** AWS | **Category:** AI | **Version:** 2.0 | **Status:** Draft
+
+## Overview
+
+Automates extraction, classification, and routing of business documents — invoices, contracts, forms, and reports — using AWS AI services, with human review for low-confidence results.
+
+This is the EO Framework 2.0 build of the Intelligent Document Processing solution, authored directly against the [2.0 specification](https://github.com/eoframework/eof-specifications). It is a fresh, greenfield build rather than a migration of the [1.0 solution](../intelligent-document-processing/) in the sibling folder, which remains available for reference during the transition.
+
+## Package Contents
+
+| EO Artifact | File | Status |
+|-------------|------|--------|
+| Discovery Questionnaire | `presales/raw/discovery-questionnaire.csv` | Planned |
+| Level of Effort | `presales/raw/level-of-effort.csv` | Planned |
+| Infrastructure Costs | `presales/raw/infrastructure-costs.csv` | Planned |
+| Solution Briefing | `presales/raw/solution-briefing.md` | Planned |
+| Statement of Work | `presales/raw/statement-of-work.md` | Planned |
+| Commercial Summary | `presales/raw/commercial-summary.md` | Planned (optional) |
+| Project Plan | `delivery/raw/project-plan.csv` | Planned |
+| Detailed Design | `delivery/raw/detailed-design.md` | Planned |
+| Configuration | `delivery/raw/configuration.csv` | Planned |
+| Implementation Guide | `delivery/raw/implementation-guide.md` | Planned |
+| Test Plan | `delivery/raw/test-plan.csv` | Planned |
+| Closeout Presentation | `delivery/raw/closeout-presentation.md` | Planned |
+| Architecture Diagrams | `assets/diagrams/` | Planned (application + technology views) |
+| Automation (Terraform) | `delivery/automation/terraform/` | Planned |
+
+Effort Actuals (DL-07) is not present — per [solution-package.md](https://github.com/eoframework/eof-specifications/blob/main/eo-operating-model/structure/solution-package.md), reference solutions carry no Effort Actuals; it is created per engagement from G2.
+
+## Getting Started
+
+This package is under active construction. Artifacts are being authored directly against their [EO Artifact specifications](https://github.com/eoframework/eof-specifications/tree/main/eo-artifacts), in dependency order (Level of Effort first, since other artifacts reference its work items; Statement of Work next, since it issues the scope and deliverable IDs delivery artifacts trace to).
+
+Each artifact is checked against its own specification's Quality Checklist before being marked complete above. Rendered outputs (`.xlsx`/`.docx`/`.pptx`) are not yet generated — `eof-tools`'s converters are still built against the 1.0 structure and have not been updated for 2.0 yet.
+
+## Prerequisites
+
+- AWS account with appropriate IAM permissions
+- AWS CLI v2 configured with credentials
+- Terraform 1.10+ (for infrastructure deployment)
