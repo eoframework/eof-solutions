@@ -1,0 +1,102 @@
+# Deal Context
+Field,Value,Notes
+Client,[Client Name] -- [Industry],Reference solution placeholder
+Opportunity,[Opportunity Reference] -- Document Processing Modernization,Reference solution placeholder
+Engagement Type,implementation,Greenfield build; see taxonomy: classifications
+Executive Sponsor,[Client Sponsor Name] -- VP Operations,Reference solution placeholder
+Budget Signal,[Placeholder -- gathered by Account Executive per engagement],Not sourced from the Discovery Questionnaire
+Decision Timing,[Placeholder -- set per engagement],
+Competition,[Placeholder -- set per engagement],
+Win Themes,Proven AWS AI/ML delivery experience; faster time-to-value via managed services than custom OCR,
+Differentiators,Reference Intelligent Document Processing implementation; AWS-certified delivery team,
+Pricing Model,Fixed price,
+G0 Decision,Pursue (example) -- [Date] -- decision owner [AE Name],Set per engagement
+G1 Decision,Release (example) -- [Date] -- decision owner [AE Name] -- SME reviewer [SME Name],Set per engagement
+
+# Estimate Settings
+Setting,Value,Notes
+Reference Hours Version,EO Reference Hours v2026.1 (illustrative),Placeholder for reference solution; firms substitute their own calibrated hours
+Rate Card,Illustrative placeholder rates,Reference solution only (PS-02 content rule 4); firms substitute their own rate card
+PMO %,12,Within typical 10 to 15% range; performed by the Delivery Lead (DLD)
+EQB %,8,Within typical 5 to 10% range
+Hours per Day,8,
+Currency,USD,
+Activity Role: PLN,TL,
+Activity Role: ARC,TL,
+Activity Role: DES,TL,
+Activity Role: BLD,ENG,
+Activity Role: SYS,QA,
+Activity Role: INT,QA,
+Activity Role: UAT,QA,
+Activity Role: RBK,ENG,
+Activity Role: DPL,ENG,
+Activity Role: HYP,ENG,
+Activity Role: TRN,TNR,
+
+# Work Items
+Work Item ID,Type,Description,Quantity,Complexity,Build Approach,Source,Release
+WI-001,WFL,"Document intake and processing orchestration (API, Cognito, Lambda orchestrator, Step Functions)",1,C,CUS,TECH-002,R-02
+WI-002,AWS-AI,"Textract document text, form, and table extraction pipeline",1,M,CUS,TECH-001,R-02
+WI-003,AWS-AI,Comprehend entity and PII detection pipeline,1,M,CUS,TECH-002,R-02
+WI-004,WFL,Low-confidence human review workflow (Augmented AI),1,M,CUS,TECH-005,R-02
+WI-005,INB,Email inbox monitoring for document intake,1,S,CUS,TECH-003,R-03
+WI-006,INB,ERP document exports delivered by SFTP batch feed,1,M,CUS,TECH-003,R-03
+WI-007,OUT,Processed data export to client ERP/Accounts Payable system,1,M,CUS,TECH-004,R-03
+WI-008,DBS,"S3 document store (input and output buckets): design, lifecycle, encryption, and IaC",1,S,OOB,TECH-001,R-01
+WI-009,DBS,"DynamoDB processing status and results store: design, keys, and IaC",1,S,OOB,TECH-001,R-01
+WI-010,IAC,"Terraform modules not covered by other work items (networking, compute, human review, monitoring, DR)",5,M,CUS,OPS-002,R-01
+WI-011,PIP,CI/CD pipeline for Terraform deployment,1,S,OOB,IMPL-001,R-03
+WI-012,ENV,"Environments: prod, test, dr",3,S,OOB,OPS-002,R-01
+WI-013,POL,"Security and compliance control set (GuardDuty, Config, WAF, backup vault lock), including IaC",1,M,CUS,SEC-001,R-01
+WI-014,FRM,Augmented AI reviewer task template (extracted fields with source highlighting),1,M,CUS,TECH-005,R-02
+WI-015,SCR,"DR failover runbook automation and failover test (S3 replica, DynamoDB global table)",1,M,CUS,OPS-002,R-03
+
+# Effort
+Work Item ID,PLN,ARC,DES,BLD,SYS,INT,UAT,RBK,DPL,HYP,TRN,Total,Override Reason
+WI-001,,12,32,96,24,20,12,,,16,8,220,
+WI-002,,4,8,24,8,,4,,,4,,52,
+WI-003,,4,8,24,8,,4,,,4,,52,
+WI-004,,4,12,32,8,6,6,,,6,4,78,
+WI-005,,,4,12,3,3,2,1,1,2,,28,
+WI-006,,,8,24,6,6,4,2,2,4,,56,
+WI-007,,,8,24,6,6,4,2,2,4,,56,
+WI-008,,,2,6,2,,,1,1,,,12,
+WI-009,,,2,6,2,,,1,1,,,12,
+WI-010,10,,20,80,,,,,10,,,120,
+WI-011,,,2,6,,,,,1,,,9,
+WI-012,3,,,6,,,,,3,,,12,
+WI-013,,,4,10,3,,,,,,,17,
+WI-014,,,4,12,3,,3,,,,,22,
+WI-015,,,4,12,8,,,,2,,,26,
+PMO,,,,,,,,,,,,93,
+EQB,,,,,,,,,,,,62,
+CTG,,,,,,,,,,,,48,
+TOTAL,13,24,118,374,81,41,39,7,23,40,12,975,
+
+# Staffing & Location
+Role,Specialization,Location,Location Type,Hours,Start Week,End Week,Allocation %
+TL,Solution/Technical Lead,[Firm HQ],Onshore,155,1,16,24
+ENG,Cloud/AI Engineering,[Firm Delivery Center],Offshore,444,3,16,79
+QA,Quality Assurance,[Firm Delivery Center],Offshore,161,7,14,50
+TNR,Training,[Firm HQ],Onshore,12,15,16,15
+DLD,Delivery Lead / Project Management,[Firm HQ],Onshore,93,1,16,15
+EQB,EO Quarterback,[Firm HQ],Onshore,62,1,16,10
+
+# Cost & Margin
+Line,Role or Item,Location Type,Hours,Cost Rate,Cost,Price Rate,Price,Margin,Margin %
+1,Technical Lead,Onshore,155,95,14725,175,27125,12400,46
+2,Engineering,Offshore,444,35,15540,85,37740,22200,59
+3,Quality Assurance,Offshore,161,30,4830,75,12075,7245,60
+4,Training,Onshore,12,80,960,150,1800,840,47
+5,Delivery Lead,Onshore,93,90,8370,165,15345,6975,45
+6,EO Quarterback,Onshore,62,110,6820,195,12090,5270,44
+7,Contingency,,48,55,2640,120,5760,3120,54
+TOTAL,,,975,,53885,,111935,58050,52
+
+# Risks
+Risk ID,Description,Likelihood,Impact,Score,Mitigation,Owner,Contingency Hours,Client-Shareable
+RSK-01,Document format variety exceeds assumed scope beyond PDF/JPEG/PNG/TIFF,2,2,4,Confirm supported formats in discovery; add format-specific preprocessing as a change request if needed,TL,0,Yes
+RSK-02,Textract/Comprehend accuracy on degraded scans requires more human review than planned,3,2,6,Size the human review workflow for a 15% review rate; monitor and adjust via change request,TL,24,Yes
+RSK-03,Client ERP/AP system integration API is undocumented or delayed,2,3,6,Confirm integration API availability as an Essential discovery question; track as a client dependency,DLD,16,Yes
+RSK-04,AWS service quota limits constrain processing volume at go-live,1,2,2,Validate Textract/Comprehend TPS quotas during Mobilize; request increases ahead of go-live,TL,0,No
+RSK-05,Delivery team is new to the combined Step Functions and Augmented AI orchestration pattern,2,2,4,"Pair a senior engineer on the orchestration build; risk hours held in the contingency line (CTG), not in work item hours",EQB,8,No
