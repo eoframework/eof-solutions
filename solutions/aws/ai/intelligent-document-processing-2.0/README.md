@@ -15,7 +15,8 @@ This is the EO Framework 2.0 build of the Intelligent Document Processing soluti
 | Discovery Questionnaire | `presales/raw/discovery-questionnaire.csv` | Complete (18 Essential, 22 Detailed) |
 | Level of Effort | `presales/raw/level-of-effort.csv` | Complete (price matches SOW §8) |
 | Infrastructure Costs | `presales/raw/infrastructure-costs.csv` | Complete (3-year total USD 60,841; AWS list prices dated 2026-12-05) |
-| Solution Briefing | `presales/raw/solution-briefing.md` | Planned |
+| Solution Briefing | `presales/raw/solution-briefing.md` | Complete (8 slides; optional DevOps & Operations and Relevant Experience slides omitted) |
+| Commercial Summary | `presales/raw/commercial-summary.md` | Complete (3 slides; generated from SOW §8 and Infrastructure Costs) |
 | Statement of Work | `presales/raw/statement-of-work.md` | Complete (draft for review) |
 | Project Plan | `delivery/raw/project-plan.csv` | Planned |
 | Detailed Design | `delivery/raw/detailed-design.md` | Planned |
@@ -25,8 +26,6 @@ This is the EO Framework 2.0 build of the Intelligent Document Processing soluti
 | Closeout Presentation | `delivery/raw/closeout-presentation.md` | Planned |
 | Architecture Diagrams | `assets/diagrams/` | Complete (application + technology views) |
 | Automation (Terraform) | `delivery/automation/terraform/` | Planned |
-
-Commercial Summary (PS-06) is not included. It is optional, and every figure it would show already appears in Statement of Work §8 and Infrastructure Costs; an engagement can generate it from those if the client wants commercials as slides.
 
 Effort Actuals (DL-07) is not present — per [solution-package.md](https://github.com/eoframework/eof-specifications/blob/main/eo-operating-model/structure/solution-package.md), reference solutions carry no Effort Actuals; it is created per engagement from G2.
 

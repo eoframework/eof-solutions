@@ -351,7 +351,7 @@ Commercial assumptions:
 
 - Prices are in US dollars and exclude applicable taxes.
 - Prices are valid for 90 days from the document date.
-- AWS usage, AWS Support, and any AWS Marketplace subscriptions are paid by the Client directly to AWS.
+- AWS usage, Support, and Marketplace subscriptions are paid directly to AWS.
 
 ### 8.4 Standard Terms
 
