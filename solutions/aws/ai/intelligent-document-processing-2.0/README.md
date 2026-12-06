@@ -18,7 +18,7 @@ This is the EO Framework 2.0 build of the Intelligent Document Processing soluti
 | Solution Briefing | `presales/raw/solution-briefing.md` | Complete (8 slides; optional DevOps & Operations and Relevant Experience slides omitted) |
 | Commercial Summary | `presales/raw/commercial-summary.md` | Complete (3 slides; generated from SOW §8 and Infrastructure Costs) |
 | Statement of Work | `presales/raw/statement-of-work.md` | Complete (draft for review) |
-| Project Plan | `delivery/raw/project-plan.csv` | Planned |
+| Project Plan | `delivery/raw/project-plan.csv` | Complete (baseline: 5 phases, 3 releases, 6 milestones, gates G2 to G5) |
 | Detailed Design | `delivery/raw/detailed-design.md` | Planned |
 | Configuration | `delivery/raw/configuration.csv` | Planned |
 | Implementation Guide | `delivery/raw/implementation-guide.md` | Planned |

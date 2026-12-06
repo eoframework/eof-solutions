@@ -1,0 +1,62 @@
+# Schedule
+ID,Type,Name,Start Week,End Week,Scope Items,Depends On,Owner,Status
+Mobilize,Phase,Mobilize,1,2,,,DLD,Not Started
+Design,Phase,Design,3,4,,Mobilize,DLD,Not Started
+Build,Phase,Build,5,10,,Design,DLD,Not Started
+Validate,Phase,Validate,11,12,,Build,DLD,Not Started
+Transition,Phase,Transition,13,16,,Validate,DLD,Not Started
+R-01,Release,Release R-01,5,6,SC-07; SC-08; SC-09,Design,TL,Not Started
+R-02,Release,Release R-02,7,8,SC-01; SC-02; SC-03; SC-04,R-01,TL,Not Started
+R-03,Release,Release R-03,9,10,SC-05; SC-06; SC-10; SC-11,R-02,TL,Not Started
+
+# Milestones & Gates
+ID,Name,Target Week,Criteria,Decision Owner,Outcome,Actual Date,Conditions
+G2,Contract & Handoff,0,SOW signed; handover meeting held; takeover confirmed in writing; EvA baseline loaded,DLD (takeover); AE (handover),,,
+M-1,Project plan approved,2,AC-01.1,CPL,,,
+G3,Design Sign-off,4,Detailed tier answered; every SOW assumption (ASM-01 to ASM-11) confirmed or replaced by change request; Detailed Design approved,CTOW (acceptance); EQB (provider),,,
+M-2,Detailed Design approved (G3),4,AC-02.1; AC-02.2; G3 checklist,CTOW,,,
+M-3,All releases passed system test,10,AC-04.1; AC-04.2,CTOW,,,
+G4,Go / No-Go,12,"SOW 8.1 criteria: UAT signed off; rollback and failover tested; DEP-07, DEP-08, DEP-09 met; training delivered; cutover plan agreed",CSP,,,
+M-4,UAT sign-off and G4 Go,12,AC-05.1; AC-05.2; SOW 8.1 go/no-go criteria,CSP,,,
+M-5,Production go-live,13,AC-08.1; AC-08.2,CTOW,,,
+G5,Acceptance & Close,16,All deliverables accepted; hypercare exit met; operations takeover complete; Effort Actuals reconciled,CSP (acceptance); DLD (provider),,,
+M-6,Hypercare exit and operations takeover,16,AC-09.1; AC-09.2,COP,,,
+
+# Handover & Takeover
+Phase,Handover Item,From,To,Criteria,Planned Week,Actual Date,Status
+Contract,"Scope, assumptions, dependencies, risks, and commitments (SOW, Level of Effort)",PSA; AE,DLD,G2 checklist,0,,Not Started
+Contract,Solution continuity: estimate baseline and open questions,EQB,DLD,G2 checklist,0,,Not Started
+Mobilize,Project Plan (DLV-01),DLD,CPL,AC-01.1; Mobilize exit criteria,2,,Not Started
+Design,Detailed Design and Configuration (DLV-02),TL,CTOW,AC-02.1; AC-02.2,4,,Not Started
+Design,Test Plan (DLV-03),QA,CTOW,AC-03.1; AC-03.2,4,,Not Started
+Build,Release R-01 for system test,TL,QA,Release scope SC-07; SC-08; SC-09 built and deployed to test,6,,Not Started
+Build,Release R-02 for system test,TL,QA,Release scope SC-01; SC-02; SC-03; SC-04 built and deployed to test,8,,Not Started
+Build,Release R-03 for system test,TL,QA,Release scope SC-05; SC-06; SC-10; SC-11 built and deployed to test,10,,Not Started
+Build,System-tested solution for UAT (DLV-04),TL,CPL,AC-04.1; AC-04.2; Build exit criteria,10,,Not Started
+Validate,Validated solution and go/no-go recommendation (DLV-05),DLD,CSP,AC-05.1; AC-05.2; G4,12,,Not Started
+Validate,Implementation Guide (DLV-06) and training (DLV-07),TL; TNR,COP,AC-06.1; AC-06.2; AC-07.1,12,,Not Started
+Transition,Production solution (DLV-08),TL,CTOW,AC-08.1; AC-08.2,13,,Not Started
+Transition,Running solution and operations takeover (DLV-09),DLD,COP,AC-09.1; AC-09.2; Transition exit criteria,16,,Not Started
+
+# Client Dependencies
+Dependency ID,Dependency,Client Owner,Needed By,Schedule Impact,Cost Impact,Status,Date Met,Notes
+DEP-01,"AWS accounts for production, test, and disaster recovery, with access for Provider engineers",CTOW,Week 2,3,2,Open,,
+DEP-02,"AWS usage and the AWS Support plan, paid by the Client (see SOW §8.3)",CTOW,Week 2,3,1,Open,,
+DEP-03,"Representative sample documents for each document type, with personal data masked where required",BSME,Week 3,3,2,Open,,
+DEP-04,ERP/Accounts Payable interface documentation and a test import location or endpoint,CTOW,Week 3,3,2,Open,,
+DEP-05,Design and security decisions at G3,CTOW; CSL,Week 4,2,1,Open,,
+DEP-06,Source control repository and CI/CD platform access,CTOW,Week 5,1,1,Open,,
+DEP-07,Network connectivity between on-premises sites and AWS for SFTP intake and ERP delivery,CTOW,Week 7,2,2,Open,,
+DEP-08,Shared email inbox and SFTP feed access in test and production,CTOW,Week 8,2,1,Open,,
+DEP-09,"AWS service quota increases for Amazon Textract and Amazon Comprehend, requested by the account owner",CTOW,Week 10,2,1,Open,,
+DEP-10,Business SMEs available for UAT,BSME,Week 11,3,2,Open,,
+DEP-11,"Reviewers, administrators, and the operations team available for training",CPL,Week 11,2,1,Open,,
+
+# Communications Plan
+Forum,Frequency,Participants,Purpose,Owner
+Status review,Weekly,DLD; CPL,"Progress, dependencies, risks",DLD
+Release review,Every two weeks during Build,TL; CTOW; QA,Release exit and system test results,TL
+Steering,Monthly,CSP; AE; DLD; EQB,"Decisions, change requests",DLD
+Gate review,"At G3, G4, and G5",Gate decision owner; DLD; EQB; TL,Record gate decision and conditions,DLD
+Hypercare check-in,"Daily, weeks 13 to 16",TL; COP,"Incidents, response targets, takeover readiness",TL
+Go-live notice,"Once, week 12","Submitters, reviewers, administrators","Go-live date, access, and support contacts",CPL
