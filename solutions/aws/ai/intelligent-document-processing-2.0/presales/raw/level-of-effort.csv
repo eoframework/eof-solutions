@@ -35,21 +35,21 @@ Activity Role: TRN,TNR,
 
 # Work Items
 Work Item ID,Type,Description,Quantity,Complexity,Build Approach,Source,Release
-WI-001,WFL,"Document intake and processing orchestration (API, Cognito, Lambda orchestrator, Step Functions)",1,C,CUS,TECH-002,R-02
+WI-001,WFL,"Document intake and processing orchestration (API, Cognito, Lambda orchestrator, Step Functions)",1,C,CUS,BUS-002,R-02
 WI-002,AWS-AI,"Textract document text, form, and table extraction pipeline",1,M,CUS,TECH-001,R-02
-WI-003,AWS-AI,Comprehend entity and PII detection pipeline,1,M,CUS,TECH-002,R-02
-WI-004,WFL,Low-confidence human review workflow (Augmented AI),1,M,CUS,TECH-005,R-02
-WI-005,INB,Email inbox monitoring for document intake,1,S,CUS,TECH-003,R-03
-WI-006,INB,ERP document exports delivered by SFTP batch feed,1,M,CUS,TECH-003,R-03
-WI-007,OUT,Processed data export to client ERP/Accounts Payable system,1,M,CUS,TECH-004,R-03
-WI-008,DBS,"S3 document store (input and output buckets): design, lifecycle, encryption, and IaC",1,S,OOB,TECH-001,R-01
-WI-009,DBS,"DynamoDB processing status and results store: design, keys, and IaC",1,S,OOB,TECH-001,R-01
+WI-003,AWS-AI,Comprehend entity and PII detection pipeline,1,M,CUS,SEC-002,R-02
+WI-004,WFL,Low-confidence human review workflow (Augmented AI),1,M,CUS,TECH-007,R-02
+WI-005,INB,Email inbox monitoring for document intake,1,S,CUS,TECH-005,R-03
+WI-006,INB,ERP document exports delivered by SFTP batch feed,1,M,CUS,TECH-005,R-03
+WI-007,OUT,Processed data export to client ERP/Accounts Payable system,1,M,CUS,TECH-006,R-03
+WI-008,DBS,"S3 document store (input and output buckets): design, lifecycle, encryption, and IaC",1,S,OOB,TECH-004,R-01
+WI-009,DBS,"DynamoDB processing status and results store: design, keys, and IaC",1,S,OOB,TECH-004,R-01
 WI-010,IAC,"Terraform modules not covered by other work items (networking, compute, human review, monitoring, DR)",5,M,CUS,OPS-002,R-01
 WI-011,PIP,CI/CD pipeline for Terraform deployment,1,S,OOB,IMPL-001,R-03
 WI-012,ENV,"Environments: prod, test, dr",3,S,OOB,OPS-002,R-01
 WI-013,POL,"Security and compliance control set (GuardDuty, Config, WAF, backup vault lock), including IaC",1,M,CUS,SEC-001,R-01
-WI-014,FRM,Augmented AI reviewer task template (extracted fields with source highlighting),1,M,CUS,TECH-005,R-02
-WI-015,SCR,"DR failover runbook automation and failover test (S3 replica, DynamoDB global table)",1,M,CUS,OPS-002,R-03
+WI-014,FRM,Augmented AI reviewer task template (extracted fields with source highlighting),1,M,CUS,TECH-007,R-02
+WI-015,SCR,"DR failover runbook automation and failover test (S3 replica, DynamoDB global table)",1,M,CUS,OPS-001,R-03
 
 # Effort
 Work Item ID,PLN,ARC,DES,BLD,SYS,INT,UAT,RBK,DPL,HYP,TRN,Total,Override Reason
@@ -97,6 +97,6 @@ TOTAL,,,975,,53885,,111935,58050,52
 Risk ID,Description,Likelihood,Impact,Score,Mitigation,Owner,Contingency Hours,Client-Shareable
 RSK-01,Document format variety exceeds assumed scope beyond PDF/JPEG/PNG/TIFF,2,2,4,Confirm supported formats in discovery; add format-specific preprocessing as a change request if needed,TL,0,Yes
 RSK-02,Textract/Comprehend accuracy on degraded scans requires more human review than planned,3,2,6,Size the human review workflow for a 15% review rate; monitor and adjust via change request,TL,24,Yes
-RSK-03,Client ERP/AP system integration API is undocumented or delayed,2,3,6,Confirm integration API availability as an Essential discovery question; track as a client dependency,DLD,16,Yes
+RSK-03,Client ERP/AP system integration API is undocumented or delayed,2,3,6,Confirm interface type and documentation in Essential question TECH-006; track as a client dependency,DLD,16,Yes
 RSK-04,AWS service quota limits constrain processing volume at go-live,1,2,2,Validate Textract/Comprehend TPS quotas during Mobilize; request increases ahead of go-live,TL,0,No
 RSK-05,Delivery team is new to the combined Step Functions and Augmented AI orchestration pattern,2,2,4,"Pair a senior engineer on the orchestration build; risk hours held in the contingency line (CTG), not in work item hours",EQB,8,No

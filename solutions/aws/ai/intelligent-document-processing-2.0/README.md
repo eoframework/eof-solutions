@@ -12,8 +12,8 @@ This is the EO Framework 2.0 build of the Intelligent Document Processing soluti
 
 | EO Artifact | File | Status |
 |-------------|------|--------|
-| Discovery Questionnaire | `presales/raw/discovery-questionnaire.csv` | Planned |
-| Level of Effort | `presales/raw/level-of-effort.csv` | Draft: reviewed; awaiting question IDs (Discovery Questionnaire) and SOW §8 price match |
+| Discovery Questionnaire | `presales/raw/discovery-questionnaire.csv` | Complete (18 Essential, 22 Detailed) |
+| Level of Effort | `presales/raw/level-of-effort.csv` | Draft: reviewed; awaiting SOW §8 price match |
 | Infrastructure Costs | `presales/raw/infrastructure-costs.csv` | Planned |
 | Solution Briefing | `presales/raw/solution-briefing.md` | Planned |
 | Statement of Work | `presales/raw/statement-of-work.md` | Planned |
