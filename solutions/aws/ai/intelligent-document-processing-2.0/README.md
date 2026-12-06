@@ -13,10 +13,10 @@ This is the EO Framework 2.0 build of the Intelligent Document Processing soluti
 | EO Artifact | File | Status |
 |-------------|------|--------|
 | Discovery Questionnaire | `presales/raw/discovery-questionnaire.csv` | Complete (18 Essential, 22 Detailed) |
-| Level of Effort | `presales/raw/level-of-effort.csv` | Draft: reviewed; awaiting SOW §8 price match |
-| Infrastructure Costs | `presales/raw/infrastructure-costs.csv` | Planned |
+| Level of Effort | `presales/raw/level-of-effort.csv` | Complete (price matches SOW §8) |
+| Infrastructure Costs | `presales/raw/infrastructure-costs.csv` | Complete (3-year total USD 60,841; AWS list prices dated 2026-12-05) |
 | Solution Briefing | `presales/raw/solution-briefing.md` | Planned |
-| Statement of Work | `presales/raw/statement-of-work.md` | Planned |
+| Statement of Work | `presales/raw/statement-of-work.md` | Complete (draft for review) |
 | Project Plan | `delivery/raw/project-plan.csv` | Planned |
 | Detailed Design | `delivery/raw/detailed-design.md` | Planned |
 | Configuration | `delivery/raw/configuration.csv` | Planned |
@@ -32,7 +32,7 @@ Effort Actuals (DL-07) is not present — per [solution-package.md](https://gith
 
 ## Getting Started
 
-This package is under active construction. Artifacts are being authored directly against their [EO Artifact specifications](https://github.com/eoframework/eof-specifications/tree/main/eo-artifacts), in dependency order (Level of Effort first, since other artifacts reference its work items; Statement of Work next, since it issues the scope and deliverable IDs delivery artifacts trace to).
+This package is under active construction. Artifacts are being authored directly against their [EO Artifact specifications](https://github.com/eoframework/eof-specifications/tree/main/eo-artifacts), in dependency order, following the EO Lifecycle: Level of Effort and Discovery Questionnaire first; then Infrastructure Costs, whose sizing, 3-year total, and licenses the Statement of Work uses; then the Statement of Work, which issues the scope and deliverable IDs that delivery artifacts trace to.
 
 Each artifact is checked against its own specification's Quality Checklist before being marked complete above. Rendered outputs (`.xlsx`/`.docx`/`.pptx`) are not yet generated — `eof-tools`'s converters are still built against the 1.0 structure and have not been updated for 2.0 yet.
 

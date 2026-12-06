@@ -75,19 +75,19 @@ TOTAL,13,24,118,374,81,41,39,7,23,40,12,975,
 
 # Staffing & Location
 Role,Specialization,Location,Location Type,Hours,Start Week,End Week,Allocation %
-TL,Solution/Technical Lead,[Firm HQ],Onshore,155,1,16,24
-ENG,Cloud/AI Engineering,[Firm Delivery Center],Offshore,444,3,16,79
-QA,Quality Assurance,[Firm Delivery Center],Offshore,161,7,14,50
-TNR,Training,[Firm HQ],Onshore,12,15,16,15
-DLD,Delivery Lead / Project Management,[Firm HQ],Onshore,93,1,16,15
-EQB,EO Quarterback,[Firm HQ],Onshore,62,1,16,10
+TL,AWS AI/ML solutions,[Firm HQ],Onshore,155,1,16,24
+ENG,Cloud and AI,[Firm Delivery Center],Offshore,444,3,16,79
+QA,,[Firm Delivery Center],Offshore,161,7,14,50
+TNR,,[Firm HQ],Onshore,12,11,12,15
+DLD,Project management,[Firm HQ],Onshore,93,1,16,15
+EQB,,[Firm HQ],Onshore,62,1,16,10
 
 # Cost & Margin
 Line,Role or Item,Location Type,Hours,Cost Rate,Cost,Price Rate,Price,Margin,Margin %
 1,Technical Lead,Onshore,155,95,14725,175,27125,12400,46
-2,Engineering,Offshore,444,35,15540,85,37740,22200,59
-3,Quality Assurance,Offshore,161,30,4830,75,12075,7245,60
-4,Training,Onshore,12,80,960,150,1800,840,47
+2,Engineer,Offshore,444,35,15540,85,37740,22200,59
+3,QA Engineer,Offshore,161,30,4830,75,12075,7245,60
+4,Trainer,Onshore,12,80,960,150,1800,840,47
 5,Delivery Lead,Onshore,93,90,8370,165,15345,6975,45
 6,EO Quarterback,Onshore,62,110,6820,195,12090,5270,44
 7,Contingency,,48,55,2640,120,5760,3120,54

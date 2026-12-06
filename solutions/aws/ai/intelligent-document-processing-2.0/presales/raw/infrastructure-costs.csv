@@ -1,0 +1,58 @@
+# Sizing Parameters
+Category,Parameter,Small,Medium,Large,Selected,Source
+Volume,Documents per month,"1,000","5,000","25,000","5,000",TECH-004
+Volume,Average pages per document,1,3,10,3,TECH-004
+Volume,Annual volume growth,0%,10%,25%,0% (Run costs flat in Years 1 to 3),TECH-004
+Processing,Characters per page for entity and personal data detection,"1,500","3,000","5,000","3,000",TECH-001
+Processing,Documents routed to human review,5%,15%,30%,15%,TECH-007
+Intake,Share of documents by channel (email / SFTP / API),,,,40% / 40% / 20%,TECH-005
+Users,Application users (submitters and reviewers),25,50,250,50,TECH-013
+Storage,Retention of documents and results,1 year,3 years,7 years,3 years,SEC-005
+Resilience,Recovery objectives (RTO / RPO),24 h / 24 h,4 h / 1 h,1 h / 15 min,4 h / 1 h,OPS-001
+Resilience,AWS Regions,1,2,2,"2 (us-east-1 primary, us-west-2 disaster recovery)",TECH-AWS-002
+Environments,Environments,"2 (prod, test)","3 (prod, test, dr)","4 (prod, test, dr, dev)","3 (prod, test, dr)",OPS-002
+
+# Infrastructure
+Category,Component,Description,Stage,Environment,Quantity,Unit,Unit Price,Pricing Basis,Year 1,Year 2,Year 3,3-Year Total,Notes
+Cloud Services,Amazon Textract AnalyzeDocument (Forms + Tables),"Text, form, and table extraction",Run,prod,15000,page,0.065,Monthly,11700.00,11700.00,11700.00,35100.00,"Pricing date 2026-12-05; us-east-1; $0.05 forms + $0.015 tables per page, first 1M pages"
+Cloud Services,Amazon Comprehend DetectEntities,Entity detection,Run,prod,450000,unit (100 characters),0.0001,Monthly,540.00,540.00,540.00,1620.00,"Pricing date 2026-12-05; us-east-1; 3,000 characters per page"
+Cloud Services,Amazon Comprehend DetectPiiEntities,Personal data detection,Run,prod,450000,unit (100 characters),0.0001,Monthly,540.00,540.00,540.00,1620.00,"Pricing date 2026-12-05; us-east-1; 3,000 characters per page"
+Cloud Services,"Amazon Augmented AI (custom task, private workforce)",Human review of low-confidence results,Run,prod,750,object reviewed,0.08,Monthly,720.00,720.00,720.00,2160.00,"Pricing date 2026-12-05; us-east-1; first 50,000 objects; private workforce has no per-task charge"
+Cloud Services,"AWS Step Functions Standard, AWS Lambda (arm64), Amazon SQS",Processing workflow per document,Run,prod,5000,document,0.000749,Monthly,44.94,44.94,44.94,134.82,"Pricing date 2026-12-05; us-east-1; 20 state transitions, 18 GB-seconds, 20 queue requests per document"
+Cloud Services,Amazon API Gateway REST API,Upload and status API,Run,prod,100000,request,0.0000035,Monthly,4.20,4.20,4.20,12.60,Pricing date 2026-12-05; us-east-1
+Cloud Services,Amazon Cognito user pool (Lite),Submitter and reviewer sign-in,Run,prod,50,monthly active user,0.0055,Monthly,3.30,3.30,3.30,9.90,Pricing date 2026-12-05; us-east-1; free tier excluded
+Cloud Services,Amazon S3 Standard,Input and output buckets,Run,prod,108,GB-month,0.023,Monthly,29.81,29.81,29.81,89.43,Pricing date 2026-12-05; us-east-1; 6 GB added per month; average over 3-year retention; request charges under $1 per month
+Cloud Services,Amazon DynamoDB on-demand,Processing status and results table writes,Run,prod,50000,write request unit,0.000000625,Monthly,0.38,0.38,0.38,1.14,Pricing date 2026-12-05; us-east-1; reads and storage under $1 per month
+Cloud Services,Amazon SES email receiving,Shared inbox intake,Run,prod,2000,email,0.00046,Monthly,11.04,11.04,11.04,33.12,Pricing date 2026-12-05; us-east-1; $0.0001 per email + four 256 KB chunks at $0.00009
+Cloud Services,AWS Transfer Family SFTP endpoint,ERP SFTP batch intake,Run,prod,730,endpoint hour,0.3,Monthly,2628.00,2628.00,2628.00,7884.00,Pricing date 2026-12-05; us-east-1; upload data at $0.04 per GB adds under $1 per month
+Cloud Services,AWS WAF web ACL with 5 rules,API protection,Run,prod,1,web ACL,10.00,Monthly,120.00,120.00,120.00,360.00,Pricing date 2026-12-05; us-east-1; $5 web ACL + $1 per rule; request charges under $1 per month
+Cloud Services,Amazon GuardDuty,Threat detection (CloudTrail and S3 events),Run,All,500000,event analyzed,0.000004,Monthly,24.00,24.00,24.00,72.00,Pricing date 2026-12-05; us-east-1
+Cloud Services,AWS Config,Configuration compliance rule evaluations,Run,All,5000,rule evaluation,0.001,Monthly,60.00,60.00,60.00,180.00,"Pricing date 2026-12-05; us-east-1; plus configuration items at $0.003, under $2 per month"
+Cloud Services,AWS KMS customer managed keys,Encryption keys,Run,All,4,key,1.00,Monthly,48.00,48.00,48.00,144.00,Pricing date 2026-12-05; us-east-1; S3 Bucket Keys keep request charges under $1 per month
+Cloud Services,AWS Secrets Manager,"ERP, SFTP, and email credentials",Run,prod,3,secret,0.4,Monthly,14.40,14.40,14.40,43.20,Pricing date 2026-12-05; us-east-1
+Cloud Services,Amazon CloudWatch Logs and alarms,Logs and operational alarms,Run,All,1,month,4.50,Monthly,54.00,54.00,54.00,162.00,Pricing date 2026-12-05; us-east-1; 5 GB logs ingested at $0.50 + 20 alarms at $0.10; log storage under $1 per month
+Cloud Services,"AWS Backup (DynamoDB, vault lock)",Backup storage,Run,prod,5,GB-month,0.1,Monthly,6.00,6.00,6.00,18.00,Pricing date 2026-12-05; us-east-1
+Cloud Services,Amazon S3 Standard (replica),Cross-Region replica of the input bucket,Run,dr,108,GB-month,0.023,Monthly,29.81,29.81,29.81,89.43,Pricing date 2026-12-05; us-west-2
+Connectivity,Inter-Region data transfer,S3 Cross-Region Replication traffic,Run,dr,6,GB,0.02,Monthly,1.44,1.44,1.44,4.32,Pricing date 2026-12-05; us-east-1; to us-west-2
+Cloud Services,Amazon DynamoDB global table replica,Replicated writes to the disaster recovery Region,Run,dr,50000,replicated write request unit,0.000000625,Monthly,0.38,0.38,0.38,1.14,Pricing date 2026-12-05; us-west-2
+Cloud Services,"Amazon Textract, Amazon Comprehend, Amazon Augmented AI, AWS Transfer Family (test)",Test environment at 10% of production volume,Run,test,1,month,142.50,Monthly,1710.00,1710.00,1710.00,5130.00,Pricing date 2026-12-05; us-east-1; AI services at 10% of production volume + SFTP endpoint started 100 hours per month for testing
+Cloud Services,"Amazon Textract, Amazon Comprehend, Amazon Augmented AI, AWS Transfer Family (test)",Test environment during Build and Validate,Build,test,1,month,142.50,Monthly,285.00,0.00,0.00,285.00,"Pricing date 2026-12-05; us-east-1; 2 months, weeks 5 to 12"
+Support & Maintenance,AWS Support Business,AWS technical support for all accounts,Run,All,1,month,152.41,Monthly,1828.92,1828.92,1828.92,5486.76,Pricing date 2026-12-05; All Regions; greater of $100 or 10% of monthly AWS usage
+Support & Maintenance,AWS Support Business,AWS technical support during Build and Validate,Build,All,1,month,100.00,Monthly,200.00,0.00,0.00,200.00,Pricing date 2026-12-05; All Regions; 2 months; $100 minimum
+
+# Licenses
+License,Vendor,Edition or Tier,Quantity,Unit,User Roles,Provided By,Access Lead Time (weeks),Needed By,Annual Cost,Notes
+Source control and CI/CD platform,[Client platform vendor],Client's existing edition,1,organization,"Engineer, Technical Lead",Client,2,Week 5,Client cost,Existing Client platform (ASM-09); access is SOW DEP-06
+
+# Credits
+Category,Program,Amount,Status,Notes
+
+# 3-Year Summary
+Category,Year 1 List,Year 1 Credits,Year 1 Net,Year 2,Year 3,3-Year Total
+Cloud Services,18573.26,0.00,18573.26,18288.26,18288.26,55149.78
+Connectivity,1.44,0.00,1.44,1.44,1.44,4.32
+Support & Maintenance,2028.92,0.00,2028.92,1828.92,1828.92,5686.76
+Licenses,0.00,0.00,0.00,0.00,0.00,0.00
+Build subtotal,485.00,0.00,485.00,0.00,0.00,485.00
+Run subtotal,20118.62,0.00,20118.62,20118.62,20118.62,60355.86
+TOTAL,20603.62,0.00,20603.62,20118.62,20118.62,60840.86
